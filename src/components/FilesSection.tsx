@@ -16,6 +16,20 @@ interface PreviewTarget {
 
 const PREVIEW_FILES: PreviewTarget[] = [
   {
+    label: 'README.md',
+    repoPath: 'README.md',
+    fetchUrl: '/book-files/README.md',
+    downloadName: 'README.md',
+    kind: 'text',
+  },
+  {
+    label: 'Repo About & Topics',
+    repoPath: 'GITHUB_ABOUT.md',
+    fetchUrl: '/book-files/GITHUB_ABOUT.md',
+    downloadName: 'GITHUB_ABOUT.md',
+    kind: 'text',
+  },
+  {
     label: 'YouTube metadata.txt',
     repoPath: 'YouTube/YouTube metadata.txt',
     fetchUrl: '/book-files/YouTube metadata.txt',
@@ -46,6 +60,8 @@ const PREVIEW_FILES: PreviewTarget[] = [
 ];
 
 const TREE_LINES = [
+  { depth: 0, type: 'file', label: 'README.md', meta: 'Book intro, Amazon, YouTube, YouBooks & socials' },
+  { depth: 0, type: 'file', label: 'GITHUB_ABOUT.md', meta: 'Ready-to-paste About description & 16 topics' },
   { depth: 0, type: 'file', label: 'manuscript.txt', meta: '51,555 words · CC BY-ND 4.0' },
   { depth: 0, type: 'file', label: 'Marketing cover.jpg', meta: '896x1200 JPEG' },
   { depth: 0, type: 'dir', label: '.github/workflows/' },
