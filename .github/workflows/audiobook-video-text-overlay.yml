@@ -12,7 +12,11 @@ env:
   BITRATE: "128k"     # Internal MP3 bitrate for audiobook encoding
   AUDIO_BITRATE: "128k" # Final MP4 AAC audio bitrate
   WHISPER_MODEL: "base.en"
-  FONT_SIZE: "104"
+  FONT_SIZE: "56"
+  MIN_WORDS: "25"
+  MAX_WORDS: "32"
+  PAUSE_CLEAR: "4.0"
+  LEAD_IN: "0.35"
   ALIGNMENT: "5"
   FPS: "8"
   PRESET: "superfast"
@@ -39,7 +43,7 @@ jobs:
       - name: Install Dependencies, FFmpeg, Fonts & Subtitle Tools
         run: |
           python3 -m pip install --upgrade pip
-          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3"
+          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3" pillow
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core >/dev/null
 
@@ -85,6 +89,10 @@ jobs:
             --srt-output "dist/captions.srt" \
             --model "${{ env.WHISPER_MODEL }}" \
             --font-size "${{ env.FONT_SIZE }}" \
+            --min-words "${{ env.MIN_WORDS }}" \
+            --max-words "${{ env.MAX_WORDS }}" \
+            --pause-clear "${{ env.PAUSE_CLEAR }}" \
+            --lead-in "${{ env.LEAD_IN }}" \
             --alignment "${{ env.ALIGNMENT }}"
           rm -f "dist/audio16k.wav"
 
@@ -142,7 +150,7 @@ jobs:
             "" \
             "- **Cover Image:** \`${{ env.COVER_IMAGE }}\`" \
             "- **Source Script:** \`${{ env.PART_TXT }}\`" \
-            "- **Caption Style:** Centered 104pt live phrase display with active spoken-word highlight (\`.ass\` burned in + \`.srt\` attached)" \
+            "- **Caption Style:** Centered 56pt read-along passage card (25–35 words, steady rounded dark backdrop) — full text shown first, then yellow/gold word-by-word highlight sweeps as read aloud (\`.ass\` burned in + \`.srt\` attached)" \
             "- **Duration:** ${{ steps.render.outputs.duration_min }} mins" \
             "- **File Size:** ~${{ steps.render.outputs.size_mb }} MB" > release_notes.md
           gh release create "$FINAL_TAG" \
@@ -172,7 +180,7 @@ jobs:
       - name: Install Dependencies, FFmpeg, Fonts & Subtitle Tools
         run: |
           python3 -m pip install --upgrade pip
-          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3"
+          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3" pillow
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core >/dev/null
 
@@ -218,6 +226,10 @@ jobs:
             --srt-output "dist/captions.srt" \
             --model "${{ env.WHISPER_MODEL }}" \
             --font-size "${{ env.FONT_SIZE }}" \
+            --min-words "${{ env.MIN_WORDS }}" \
+            --max-words "${{ env.MAX_WORDS }}" \
+            --pause-clear "${{ env.PAUSE_CLEAR }}" \
+            --lead-in "${{ env.LEAD_IN }}" \
             --alignment "${{ env.ALIGNMENT }}"
           rm -f "dist/audio16k.wav"
 
@@ -275,7 +287,7 @@ jobs:
             "" \
             "- **Cover Image:** \`${{ env.COVER_IMAGE }}\`" \
             "- **Source Script:** \`${{ env.PART_TXT }}\`" \
-            "- **Caption Style:** Centered 104pt live phrase display with active spoken-word highlight (\`.ass\` burned in + \`.srt\` attached)" \
+            "- **Caption Style:** Centered 56pt read-along passage card (25–35 words, steady rounded dark backdrop) — full text shown first, then yellow/gold word-by-word highlight sweeps as read aloud (\`.ass\` burned in + \`.srt\` attached)" \
             "- **Duration:** ${{ steps.render.outputs.duration_min }} mins" \
             "- **File Size:** ~${{ steps.render.outputs.size_mb }} MB" > release_notes.md
           gh release create "$FINAL_TAG" \
@@ -305,7 +317,7 @@ jobs:
       - name: Install Dependencies, FFmpeg, Fonts & Subtitle Tools
         run: |
           python3 -m pip install --upgrade pip
-          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3"
+          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3" pillow
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core >/dev/null
 
@@ -351,6 +363,10 @@ jobs:
             --srt-output "dist/captions.srt" \
             --model "${{ env.WHISPER_MODEL }}" \
             --font-size "${{ env.FONT_SIZE }}" \
+            --min-words "${{ env.MIN_WORDS }}" \
+            --max-words "${{ env.MAX_WORDS }}" \
+            --pause-clear "${{ env.PAUSE_CLEAR }}" \
+            --lead-in "${{ env.LEAD_IN }}" \
             --alignment "${{ env.ALIGNMENT }}"
           rm -f "dist/audio16k.wav"
 
@@ -408,7 +424,7 @@ jobs:
             "" \
             "- **Cover Image:** \`${{ env.COVER_IMAGE }}\`" \
             "- **Source Script:** \`${{ env.PART_TXT }}\`" \
-            "- **Caption Style:** Centered 104pt live phrase display with active spoken-word highlight (\`.ass\` burned in + \`.srt\` attached)" \
+            "- **Caption Style:** Centered 56pt read-along passage card (25–35 words, steady rounded dark backdrop) — full text shown first, then yellow/gold word-by-word highlight sweeps as read aloud (\`.ass\` burned in + \`.srt\` attached)" \
             "- **Duration:** ${{ steps.render.outputs.duration_min }} mins" \
             "- **File Size:** ~${{ steps.render.outputs.size_mb }} MB" > release_notes.md
           gh release create "$FINAL_TAG" \
@@ -438,7 +454,7 @@ jobs:
       - name: Install Dependencies, FFmpeg, Fonts & Subtitle Tools
         run: |
           python3 -m pip install --upgrade pip
-          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3"
+          pip install --quiet "kokoro==0.9.4" "torch==2.15.0" "numpy<2" scipy soundfile "faster-whisper>=1.0.3" pillow
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core >/dev/null
 
@@ -484,6 +500,10 @@ jobs:
             --srt-output "dist/captions.srt" \
             --model "${{ env.WHISPER_MODEL }}" \
             --font-size "${{ env.FONT_SIZE }}" \
+            --min-words "${{ env.MIN_WORDS }}" \
+            --max-words "${{ env.MAX_WORDS }}" \
+            --pause-clear "${{ env.PAUSE_CLEAR }}" \
+            --lead-in "${{ env.LEAD_IN }}" \
             --alignment "${{ env.ALIGNMENT }}"
           rm -f "dist/audio16k.wav"
 
@@ -541,7 +561,7 @@ jobs:
             "" \
             "- **Cover Image:** \`${{ env.COVER_IMAGE }}\`" \
             "- **Source Script:** \`${{ env.PART_TXT }}\`" \
-            "- **Caption Style:** Centered 104pt live phrase display with active spoken-word highlight (\`.ass\` burned in + \`.srt\` attached)" \
+            "- **Caption Style:** Centered 56pt read-along passage card (25–35 words, steady rounded dark backdrop) — full text shown first, then yellow/gold word-by-word highlight sweeps as read aloud (\`.ass\` burned in + \`.srt\` attached)" \
             "- **Duration:** ${{ steps.render.outputs.duration_min }} mins" \
             "- **File Size:** ~${{ steps.render.outputs.size_mb }} MB" > release_notes.md
           gh release create "$FINAL_TAG" \
